@@ -157,8 +157,8 @@ MonoBehaviour:
     loop: 0
   puzzleFail:
     clips:
-    - {fileID: 8300000, guid: f5feced9776304ac18db3243bc5007c0, type: 3}
-    volume: 0.44
+    - {fileID: 8300000, guid: 4abadfa6571844586b8b65afdff39948, type: 3}
+    volume: 0.3
     minimumPitch: 1
     maximumPitch: 1
     spatial: 0

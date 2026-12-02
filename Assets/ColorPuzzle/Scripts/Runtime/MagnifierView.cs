@@ -306,7 +306,7 @@ namespace ColorPuzzle
                 backgroundMusicSource.Stop();
                 if (backgroundMusicAlternateSource != null) backgroundMusicAlternateSource.Stop();
             }
-            if (PauseMenuController.IsPaused) return;
+            if (PauseMenuController.IsPaused || StartMenuController.IsShowing) return;
             if (enableDeveloperPanel && developerPanelToggleKey != Key.None && Keyboard.current != null &&
                 Keyboard.current[developerPanelToggleKey].wasPressedThisFrame)
                 SetDeveloperPanelOpen(!developerPanelOpen);
@@ -328,7 +328,7 @@ namespace ColorPuzzle
 
         private void LateUpdate()
         {
-            if (PauseMenuController.IsPaused) return;
+            if (PauseMenuController.IsPaused || StartMenuController.IsShowing) return;
             bool fullColor = worldRestored || currentDevViewMode == DevViewMode.FullColor;
             bool valueSearch = !worldRestored && currentPuzzleMode == PuzzleMode.ValueSearch;
             if ((!active && !fullColor && !valueSearch && !worldRevealAnimating) || sourceCamera == null) return;

@@ -74,13 +74,13 @@ namespace ColorPuzzle
 
         private void Start()
         {
-            if (lockCursorOnStart) SetCursorLocked(true);
+            if (lockCursorOnStart && !StartMenuController.IsShowing) SetCursorLocked(true);
         }
 
         private void Update()
         {
             if (Keyboard.current == null || Mouse.current == null) return;
-            if (PauseMenuController.IsPaused) return;
+            if (PauseMenuController.IsPaused || StartMenuController.IsShowing) return;
 
             if (Mouse.current.leftButton.wasPressedThisFrame &&
                 Cursor.lockState != CursorLockMode.Locked &&
@@ -101,7 +101,7 @@ namespace ColorPuzzle
 
         private void LateUpdate()
         {
-            if (PauseMenuController.IsPaused) return;
+            if (PauseMenuController.IsPaused || StartMenuController.IsShowing) return;
             UpdateViewMotion();
         }
 

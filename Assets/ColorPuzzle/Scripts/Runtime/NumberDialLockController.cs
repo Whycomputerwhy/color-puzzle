@@ -60,6 +60,9 @@ namespace ColorPuzzle
 
         private void Awake()
         {
+            if (keySlots != null)
+                foreach (FinalDialKeySlot slot in keySlots)
+                    if (slot != null) slot.BindLock(this);
             audioSource = GetComponent<AudioSource>();
             if (audioSource == null) audioSource = gameObject.AddComponent<AudioSource>();
             audioSource.playOnAwake = false;
@@ -106,7 +109,16 @@ namespace ColorPuzzle
         /// Called once when the player releases a captured dial. Every completed
         /// hold is a fresh answer check, including holds made after a failure.
         /// </summary>
-        public void EvaluateDialInput()
+        public void EvaluateDialInput() => EvaluateCombination();
+
+        /// <summary>Successful placement or replacement is also a completed input.</summary>
+        public void EvaluateKeyInput(FinalDialKeySlot slot)
+        {
+            if (slot == null || keySlots == null || System.Array.IndexOf(keySlots, slot) < 0) return;
+            EvaluateCombination();
+        }
+
+        private void EvaluateCombination()
         {
             if (solved) return;
             if (!hasSubmittedCompleteCombination && !AllDialsHaveLeftStartingValue()) return;

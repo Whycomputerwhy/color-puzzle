@@ -495,7 +495,6 @@ MonoBehaviour:
   applyStatusTextOutline: 0
   statusTextOutlineColor: {r: 1, g: 1, b: 1, a: 0.92}
   statusTextOutlineDistance: {x: 1.5, y: -1.5}
-  dropOrPlaceKey: 31
   interactKey: 19
   resetKey: 32
   interactionDistance: 5
@@ -550,6 +549,8 @@ MonoBehaviour:
   showOpeningTutorial: 1
   tutorialFadeDuration: 0.25
   tutorialVisibleDuration: 2
+  contextHintVisibleDuration: 4
+  contextHintVerticalOffset: 120
 --- !u!114 &9175544705949783069
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -589,6 +590,8 @@ MonoBehaviour:
   worldRevealStartRadius: 0.18
   worldRevealEndRadius: 120
   worldRevealEdgeFeather: 0.8
+  worldRevealColorSaturation: 1.12
+  worldRevealColorBrightness: 1.05
   worldRevealEasing:
     serializedVersion: 2
     m_Curve:
@@ -677,14 +680,14 @@ MonoBehaviour:
   colorCameraName: ColorRevealCamera
   backdropDistance: 90
   backdropOverscan: 1.2
-  greyscaleUpperWater: {r: 0.28502136, g: 0.3108864, b: 0.3301887, a: 1}
-  greyscaleLowerWater: {r: 0.13438945, g: 0.1547481, b: 0.18867922, a: 1}
+  greyscaleUpperWater: {r: 0.27714488, g: 0.31122366, b: 0.33962262, a: 1}
+  greyscaleLowerWater: {r: 0.07956566, g: 0.09179906, b: 0.11320752, a: 1}
   colorUpperWater: {r: 0.2236116, g: 0.42610937, b: 0.7075472, a: 1}
   colorLowerWater: {r: 0.04774832, g: 0.1984025, b: 0.3490566, a: 1}
   aerialPerspectiveEnabled: 1
   aerialPerspectiveStartDistance: 12
   aerialPerspectiveEndDistance: 46
-  greyscaleAerialColor: {r: 0.075, g: 0.075, b: 0.075, a: 1}
+  greyscaleAerialColor: {r: 0.23584908, g: 0.23584908, b: 0.23584908, a: 1}
   colorAerialColor: {r: 0.045, g: 0.22, b: 0.32, a: 1}
   hideBoundaryRenderers: 1
   boundaryRendererNames:
@@ -724,17 +727,19 @@ MonoBehaviour:
   resumeLabel: RESUME
   quitLabel: QUIT TO MENU
   volumeLabel: VOLUME
-  panelSize: {x: 600, y: 700}
+  panelSize: {x: 600, y: 600}
   buttonSize: {x: 330, y: 58}
   titleFontSize: 48
   bodyFontSize: 23
+  outlineColor: {r: 0.12, g: 0.19, b: 0.21, a: 0.85}
+  outlineWidth: 1.5
   overlayColor: {r: 0, g: 0.035, b: 0.06, a: 0.72}
-  panelColor: {r: 0.04, g: 0.15, b: 0.22, a: 0.98}
-  textColor: {r: 1, g: 1, b: 1, a: 1}
-  buttonColor: {r: 0.94, g: 0.94, b: 0.88, a: 1}
+  panelColor: {r: 0.93, g: 0.96, b: 1, a: 0.97}
+  textColor: {r: 0.08, g: 0.15, b: 0.18, a: 1}
+  buttonColor: {r: 0.94, g: 0.97, b: 1, a: 1}
   buttonTextColor: {r: 0.04, g: 0.12, b: 0.18, a: 1}
-  sliderTrackColor: {r: 0.15, g: 0.28, b: 0.34, a: 1}
-  sliderFillColor: {r: 0.4, g: 0.82, b: 0.9, a: 1}
+  sliderTrackColor: {r: 0.68, g: 0.74, b: 0.74, a: 1}
+  sliderFillColor: {r: 0.18, g: 0.39, b: 0.72, a: 1}
   defaultMasterVolume: 0.75
 --- !u!1 &4097323097767197030
 GameObject:

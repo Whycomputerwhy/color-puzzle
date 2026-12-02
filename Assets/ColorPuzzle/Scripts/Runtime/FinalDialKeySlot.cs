@@ -18,6 +18,9 @@ namespace ColorPuzzle
         [SerializeField, Min(0)] private int campaignStageIndex = 3;
 
         private ShellPuzzlePiece placedKey;
+        private NumberDialLockController owningLock;
+
+        internal void BindLock(NumberDialLockController controller) => owningLock = controller;
 
         public int RequiredKeyNumber => requiredKeyNumber;
         public ShellPuzzlePiece PlacedKey => placedKey;
@@ -33,7 +36,7 @@ namespace ColorPuzzle
         public bool TryPlace(ShellPuzzlePiece key, out ShellPuzzlePiece swappedOutKey)
         {
             swappedOutKey = null;
-            if (key == null || key == placedKey) return false;
+            if (key == null || key == placedKey || !key.IsFinalPuzzleKey) return false;
 
             OceanCampaignManager campaign = OceanCampaignManager.Active;
             if (campaign != null && !campaign.CanAttemptStage(campaignStageIndex))
@@ -51,6 +54,9 @@ namespace ColorPuzzle
                 if (!previousKey.PickUpForDialSlotSwap()) return false;
                 swappedOutKey = previousKey;
             }
+            // Validate only after the incoming key and any outgoing swap are
+            // committed, so numbers-first and keys-first input behave alike.
+            owningLock?.EvaluateKeyInput(this);
             return true;
         }
 

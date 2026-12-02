@@ -301,6 +301,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ColorPuzzle.StartMenuController
   firstLevelSceneName: ColorPuzzleOceanCampaign
+  loadingTopColor: {r: 0.38, g: 0.46, b: 0.5, a: 1}
+  loadingBottomColor: {r: 0.055, g: 0.09, b: 0.12, a: 1}
+  menuDimColor: {r: 0, g: 0, b: 0, a: 0.35}
+  minimumLoadingSeconds: 0.6
   gameTitle: "COLOR \nTHE GREY"
   playLabel: PLAY
   creditsLabel: CREDITS
@@ -310,10 +314,14 @@ MonoBehaviour:
   buttonSize: {x: 300, y: 64}
   titleFontSize: 64
   bodyFontSize: 25
-  backgroundColor: {r: 0.22352941, g: 0.42745098, b: 0.7058824, a: 1}
+  playButtonColor: {r: 0.18, g: 0.39, b: 0.72, a: 1}
+  playButtonTextColor: {r: 1, g: 1, b: 1, a: 1}
+  outlineColor: {r: 0.12, g: 0.19, b: 0.31, a: 0.85}
+  outlineWidth: 1.5
+  backgroundColor: {r: 0.22352941, g: 0.42745098, b: 0.7058824, a: 0}
   panelColor: {r: 0.017933436, g: 0.17784761, b: 0.2924528, a: 0.94}
   textColor: {r: 1, g: 1, b: 1, a: 1}
-  buttonColor: {r: 0.94, g: 0.94, b: 0.88, a: 1}
+  buttonColor: {r: 0.94, g: 0.97, b: 1, a: 1}
   buttonTextColor: {r: 0.04, g: 0.12, b: 0.18, a: 1}
   defaultMasterVolume: 0.75
 --- !u!1660057539 &9223372036854775807

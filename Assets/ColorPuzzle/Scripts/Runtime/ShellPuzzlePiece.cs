@@ -12,6 +12,9 @@ namespace ColorPuzzle
 
         [Header("Matching pair")]
         [SerializeField] private PieceKind kind;
+        [Tooltip("Framed keys belong exclusively to the final dial puzzle.")]
+        [SerializeField] private bool finalPuzzleKey;
+        public bool IsFinalPuzzleKey => finalPuzzleKey;
         [SerializeField, Range(1, 4)] private int pairNumber = 1;
         [SerializeField, Min(0.1f)] private float fitDiameter = 0.5f;
         [Tooltip("Shown on the key's Color Pearl. A keyhole's Slot Rim reveals this color only after the puzzle is solved.")]

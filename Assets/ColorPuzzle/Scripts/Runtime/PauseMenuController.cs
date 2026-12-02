@@ -25,24 +25,27 @@ namespace ColorPuzzle
         [SerializeField] private string volumeLabel = "VOLUME";
 
         [Header("Layout")]
-        [SerializeField] private Vector2 panelSize = new Vector2(600f, 700f);
+        [SerializeField] private Vector2 panelSize = new Vector2(600f, 600f);
         [SerializeField] private Vector2 buttonSize = new Vector2(330f, 58f);
         [SerializeField] private int titleFontSize = 48;
         [SerializeField] private int bodyFontSize = 23;
 
         [Header("Palette")]
+        [SerializeField] private Color outlineColor = new Color(0.12f, 0.19f, 0.31f, 0.85f);
+        [SerializeField, Range(0f, 4f)] private float outlineWidth = 1.5f;
         [SerializeField] private Color overlayColor = new Color(0f, 0.035f, 0.06f, 0.72f);
-        [SerializeField] private Color panelColor = new Color(0.04f, 0.15f, 0.22f, 0.98f);
-        [SerializeField] private Color textColor = Color.white;
-        [SerializeField] private Color buttonColor = new Color(0.94f, 0.94f, 0.88f, 1f);
+        [SerializeField] private Color panelColor = new Color(0.93f, 0.96f, 1f, 0.97f);
+        [SerializeField] private Color textColor = new Color(0.08f, 0.15f, 0.18f);
+        [SerializeField] private Color buttonColor = new Color(0.94f, 0.97f, 1f, 1f);
         [SerializeField] private Color buttonTextColor = new Color(0.04f, 0.12f, 0.18f, 1f);
-        [SerializeField] private Color sliderTrackColor = new Color(0.15f, 0.28f, 0.34f, 1f);
-        [SerializeField] private Color sliderFillColor = new Color(0.4f, 0.82f, 0.9f, 1f);
+        [SerializeField] private Color sliderTrackColor = new Color(0.68f, 0.74f, 0.74f);
+        [SerializeField] private Color sliderFillColor = new Color(0.18f, 0.39f, 0.72f);
 
         [Header("Audio")]
         [SerializeField, Range(0f, 1f)] private float defaultMasterVolume = 0.75f;
 
         private GameObject menuRoot;
+        private Button resumeButton;
         private Text volumeValueText;
         private float timeScaleBeforePause = 1f;
 
@@ -63,7 +66,7 @@ namespace ColorPuzzle
 
         private void Update()
         {
-            if (CreditsSequence.IsPlaying) return;
+            if (CreditsSequence.IsPlaying || StartMenuController.IsShowing) return;
             if (Keyboard.current == null || pauseKey == Key.None) return;
             if (!Keyboard.current[pauseKey].wasPressedThisFrame) return;
             if (IsPaused) ResumeGame();
@@ -87,6 +90,8 @@ namespace ColorPuzzle
             Time.timeScale = 0f;
             AudioListener.pause = true;
             menuRoot.SetActive(true);
+            if (EventSystem.current != null && resumeButton != null)
+                EventSystem.current.SetSelectedGameObject(resumeButton.gameObject);
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
         }
@@ -148,26 +153,29 @@ namespace ColorPuzzle
             RectTransform panel = CreatePanel(overlay, "PausePanel", panelColor);
             panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(0.5f, 0.5f);
             panel.sizeDelta = panelSize;
+            MenuVisualStyle.Round(panel.GetComponent<Image>(), outlineColor, outlineWidth);
 
             CreateText(panel, "Title", pauseTitle, font, titleFontSize, textColor,
-                new Vector2(0f, 285f), new Vector2(520f, 75f), TextAnchor.MiddleCenter);
+                new Vector2(0f, 235f), new Vector2(520f, 75f), TextAnchor.MiddleCenter);
             CreateText(panel, "ControlsHeading", "CONTROLS", font, bodyFontSize, textColor,
-                new Vector2(0f, 225f), new Vector2(470f, 42f), TextAnchor.MiddleLeft);
-            CreateText(panel, "Controls", controlsText, font, bodyFontSize, textColor,
-                new Vector2(0f, 65f), new Vector2(470f, 285f), TextAnchor.UpperLeft);
+                new Vector2(0f, 160f), new Vector2(470f, 42f), TextAnchor.MiddleLeft);
+            Text controls = CreateText(panel, "Controls", controlsText, font, bodyFontSize, textColor,
+                new Vector2(0f, 30f), new Vector2(470f, 205f), TextAnchor.UpperLeft);
+            controls.lineSpacing = 1.2f;
+            float volumeY = 132.5f - controls.preferredHeight - 35f;
             CreateText(panel, "VolumeHeading", volumeLabel, font, bodyFontSize, textColor,
-                new Vector2(-170f, -117f), new Vector2(130f, 42f), TextAnchor.MiddleLeft);
+                new Vector2(-170f, volumeY), new Vector2(130f, 42f), TextAnchor.MiddleLeft);
             volumeValueText = CreateText(panel, "VolumeValue", string.Empty, font, bodyFontSize, textColor,
-                new Vector2(205f, -117f), new Vector2(90f, 42f), TextAnchor.MiddleRight);
+                new Vector2(205f, volumeY), new Vector2(90f, 42f), TextAnchor.MiddleRight);
 
-            Slider slider = CreateSlider(panel, new Vector2(0f, -162f), new Vector2(470f, 30f));
+            Slider slider = CreateSlider(panel, new Vector2(0f, volumeY - 45f), new Vector2(470f, 30f));
             float volume = GameAudioSettings.LoadMasterVolume(defaultMasterVolume);
             slider.SetValueWithoutNotify(volume);
             SetVolume(volume);
             slider.onValueChanged.AddListener(SetVolume);
 
-            CreateButton(panel, "ResumeButton", resumeLabel, font, new Vector2(0f, -245f), ResumeGame);
-            CreateButton(panel, "QuitButton", quitLabel, font, new Vector2(0f, -315f), QuitToMenu);
+            resumeButton = CreateButton(panel, "ResumeButton", resumeLabel, font, new Vector2(0f, volumeY - 125f), ResumeGame);
+            CreateButton(panel, "QuitButton", quitLabel, font, new Vector2(0f, volumeY - 200f), QuitToMenu);
         }
 
         private Slider CreateSlider(Transform parent, Vector2 position, Vector2 size)
@@ -176,6 +184,7 @@ namespace ColorPuzzle
             track.anchorMin = track.anchorMax = track.pivot = new Vector2(0.5f, 0.5f);
             track.anchoredPosition = position;
             track.sizeDelta = size;
+            MenuVisualStyle.Round(track.GetComponent<Image>(), Color.clear, 0f);
 
             RectTransform fillArea = CreateRect(track, "FillArea");
             fillArea.anchorMin = Vector2.zero;
@@ -184,6 +193,7 @@ namespace ColorPuzzle
             fillArea.offsetMax = new Vector2(-8f, -7f);
             RectTransform fill = CreatePanel(fillArea, "Fill", sliderFillColor);
             Stretch(fill);
+            MenuVisualStyle.Round(fill.GetComponent<Image>(), Color.clear, 0f);
 
             RectTransform handleArea = CreateRect(track, "HandleArea");
             handleArea.anchorMin = Vector2.zero;
@@ -193,6 +203,7 @@ namespace ColorPuzzle
             RectTransform handle = CreatePanel(handleArea, "Handle", buttonColor);
             handle.anchorMin = handle.anchorMax = new Vector2(0.5f, 0.5f);
             handle.sizeDelta = new Vector2(22f, 42f);
+            MenuVisualStyle.Round(handle.GetComponent<Image>(), outlineColor, 1f);
 
             Slider slider = track.gameObject.AddComponent<Slider>();
             slider.fillRect = fill;
@@ -214,6 +225,7 @@ namespace ColorPuzzle
             rect.sizeDelta = buttonSize;
             Button button = rect.gameObject.AddComponent<Button>();
             button.targetGraphic = rect.GetComponent<Image>();
+            MenuVisualStyle.StyleButton(button, outlineColor, outlineWidth);
             button.onClick.AddListener(action);
             CreateText(rect, "Label", label, font, bodyFontSize, buttonTextColor, Vector2.zero,
                 buttonSize, TextAnchor.MiddleCenter);

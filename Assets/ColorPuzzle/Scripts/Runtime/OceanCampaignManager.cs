@@ -99,6 +99,7 @@ namespace ColorPuzzle
         {
             yield return null;
             MovePlayerToCheckpoint(currentStageIndex);
+            while (StartMenuController.IsShowing) yield return null;
             TelemetryManager.BeginCampaignStage(currentStageIndex + 1);
             SyncLayeredMusicWithPuzzleProgress();
             RestoreColorForFinalStageIfNeeded();

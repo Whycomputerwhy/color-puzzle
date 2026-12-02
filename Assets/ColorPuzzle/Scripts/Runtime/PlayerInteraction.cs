@@ -174,8 +174,9 @@ namespace ColorPuzzle
             RefreshInventoryHud();
         }
 
-        private void Start()
+        private IEnumerator Start()
         {
+            while (StartMenuController.IsShowing) yield return null;
             openingTutorialActive = showOpeningTutorial && OceanCampaignManager.Active != null &&
                                     OceanCampaignManager.Active.CurrentStageNumber == 1;
             if (openingTutorialActive)
@@ -197,7 +198,7 @@ namespace ColorPuzzle
         private void Update()
         {
             if (Mouse.current == null || Keyboard.current == null) return;
-            if (PauseMenuController.IsPaused) return;
+            if (PauseMenuController.IsPaused || StartMenuController.IsShowing) return;
             if (Keyboard.current[resetKey].wasPressedThisFrame)
             {
                 if (OceanCampaignManager.Active != null)
@@ -366,6 +367,11 @@ namespace ColorPuzzle
         {
             if (TryFindFinalDialKeySlot(out FinalDialKeySlot dialSlot))
             {
+                if (!carriedShellKey.IsFinalPuzzleKey)
+                {
+                    ShowContextHint("This might belong to somewhere else.");
+                    return;
+                }
                 if (dialSlot.TryPlace(carriedShellKey, out ShellPuzzlePiece swappedOutKey))
                 {
                     // Replacing an occupied slot is a direct hand-to-slot swap:
@@ -381,6 +387,11 @@ namespace ColorPuzzle
             if (TryFindShellKeyhole(out ShellPuzzlePiece keyhole))
             {
                 ShellPuzzleController puzzle = keyhole.GetComponentInParent<ShellPuzzleController>();
+                if (puzzle != null && !puzzle.Owns(carriedShellKey))
+                {
+                    ShowContextHint("This might belong to somewhere else.");
+                    return;
+                }
                 if (puzzle != null && puzzle.TryPlace(carriedShellKey, keyhole,
                         out ShellPuzzlePiece swappedOutKey))
                 {
