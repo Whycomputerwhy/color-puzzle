@@ -36,6 +36,8 @@ namespace ColorPuzzle.Editor
             Material beige = CelMaterial("Key Beige", new Color(0.83f, 0.73f, 0.56f));
             Material darkSlot = CelMaterial("Keyhole Recess", new Color(0.10f, 0.14f, 0.17f));
             Material slotGrey = CelMaterial("Keyhole Recess Grey", new Color(0.16f, 0.16f, 0.16f));
+            Material rimGrey = RequiredMaterial(MaterialFolder + "/Keyhole Rim Grey.mat");
+            Material rimColor = RequiredMaterial(MaterialFolder + "/Keyhole Rim.mat");
             Material[] pearls = new Material[4];
             for (int i = 0; i < 4; i++) pearls[i] = CelMaterial($"Pearl {i + 1:00}", PearlColors[i]);
             Material casing = LitMaterial("Clam Casing Transparent", new Color(0.64f, 0.9f, 1f, 0.24f), 0.1f, 0.85f, true);
@@ -43,7 +45,7 @@ namespace ColorPuzzle.Editor
             Material reflective = LitMaterial("Reflective Shell Metal", new Color(0.8f, 0.9f, 0.96f), 0.93f, 0.94f, false);
             Material reflectiveGrey = LitMaterial("Reflective Shell Grey", new Color(0.75f, 0.75f, 0.75f), 0.93f, 0.94f, false);
 
-            GameObject keyholeBase = GetOrCreatePrefab("Shell Keyhole Base", () => MakeKeyhole(stoneGrey, stoneColor, slotGrey, darkSlot, pearls[0]));
+            GameObject keyholeBase = GetOrCreatePrefab("Shell Keyhole Base", () => MakeKeyhole(stoneGrey, stoneColor, slotGrey, darkSlot, rimGrey, rimColor));
             GameObject keyBase = GetOrCreatePrefab("Shell Key Base", () => MakeKey(shellGrey, beige, pearls[0]));
             for (int i = 0; i < 4; i++)
             {
@@ -53,7 +55,7 @@ namespace ColorPuzzle.Editor
                     SetIdentity(root, ShellPuzzlePiece.PieceKind.Keyhole, pair, FitDiameters[i], PearlColors[i]);
                     SetCylinderDiameter(root.transform.Find("Slot Recess"), FitDiameters[i]);
                     SetCylinderDiameter(root.transform.Find("Slot Rim"), FitDiameters[i] + 0.16f);
-                    SetAppearance(root.transform.Find("Slot Rim").GetComponent<Renderer>(), slotGrey, pearls[i]);
+                    SetAppearance(root.transform.Find("Slot Rim").GetComponent<Renderer>(), rimGrey, rimColor);
                 });
                 GetOrCreateVariant($"Shell Key {pair:00}", keyBase, root =>
                 {
@@ -73,7 +75,7 @@ namespace ColorPuzzle.Editor
             Debug.Log("Created 4 matched shell keyhole/key prefab pairs, a transparent clam casing, and a reflective shell. No stage or scene positions were changed; matching gameplay is not connected.");
         }
 
-        private static GameObject MakeKeyhole(Material grey, Material color, Material slotGrey, Material slotColor, Material rimColor)
+        private static GameObject MakeKeyhole(Material grey, Material color, Material slotGrey, Material slotColor, Material rimGrey, Material rimColor)
         {
             GameObject root = new GameObject("Shell Keyhole Base");
             root.AddComponent<ShellPuzzlePiece>();
@@ -83,7 +85,7 @@ namespace ColorPuzzle.Editor
             Primitive("Slot Recess", PrimitiveType.Cylinder, root.transform,
                 new Vector3(0f, PillarHeight + 0.009f, 0f), new Vector3(0.42f, 0.009f, 0.42f), slotGrey, slotColor);
             Primitive("Slot Rim", PrimitiveType.Cylinder, root.transform,
-                new Vector3(0f, PillarHeight + 0.004f, 0f), new Vector3(0.58f, 0.004f, 0.58f), slotGrey, rimColor);
+                new Vector3(0f, PillarHeight + 0.004f, 0f), new Vector3(0.58f, 0.004f, 0.58f), rimGrey, rimColor);
             // This is a visible inset disc, not yet a cut mesh or functional socket.
             return root;
         }

@@ -307,14 +307,15 @@ MonoBehaviour:
   loadingBottomColor: {r: 0.055, g: 0.09, b: 0.12, a: 1}
   menuDimColor: {r: 0, g: 0, b: 0, a: 0.35}
   minimumLoadingSeconds: 0.6
-  gameTitle: "COLOR \nTHE GREY"
+  titleArtwork: {fileID: 2800000, guid: 93a9888f6da83404ebd6922d3b3cf42a, type: 3}
+  titleArtworkBox: {x: 900, y: 220}
+  titleArtworkPosition: {x: 0, y: 180}
   playLabel: PLAY
   creditsLabel: CREDITS
   quitLabel: QUIT
   creditsSettings: {fileID: 11400000, guid: a6e64f4d15114f0d84fd20c9abf8933a, type: 2}
   panelSize: {x: 620, y: 470}
   buttonSize: {x: 300, y: 64}
-  titleFontSize: 64
   bodyFontSize: 25
   playButtonColor: {r: 0.18, g: 0.39, b: 0.72, a: 1}
   playButtonTextColor: {r: 1, g: 1, b: 1, a: 1}

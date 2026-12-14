@@ -13,37 +13,7 @@ MonoBehaviour:
   m_Name: CreditsPresentationSettings
   m_EditorClassIdentifier: Assembly-CSharp::ColorPuzzle.CreditsPresentationSettings
   heading: COLOR THE GREY
-  creditsText: 'DEVELOPERS
-
-    Cassie Chu
-
-    Evelyn Li
-
-
-    AUDIO DESIGNERS
-
-    Dee Pera
-
-    Nuo Xu
-
-    Yiran Wang
-
-
-    COURSE INSTRUCTORS
-
-    Jung-ho Sohn
-
-    Livia Tseng
-
-
-    ADDITIONAL ASSETS
-
-    Talaei (Sketchfab)
-
-    Universfield (Pixabay)
-
-
-    Generative AI was used '
+  creditsText: "DEVELOPERS\nCassie Chu\nEvelyn Li\n\nAUDIO DESIGNERS\nDee Pera\nNuo Xu\nYiran Wang\n\nCOURSE INSTRUCTORS\nJung-ho Sohn\nLivia Tseng\n\nADDITIONAL ASSETS\nTalaei (Sketchfab)\nUniversfield (Pixabay)\n\nGenerative AI was used to assist \nwith programming this game. "
   rollDuration: 18
   holdDuration: 6
   titleFontSize: 64

@@ -1,6 +1,34 @@
 # Color Puzzle Version History
 This log is intended for people and AI agents continuing the same Unity project. Append new entries; do not rewrite past decisions without explaining the migration.
 
+## Developer panel temporarily disabled — 2026-12-15
+
+- Disabled Enable Developer Panel on the shared player prefab and by default in MagnifierView, preventing panel creation and Shift + Enter activation. Removed its shortcut from the default pause-menu controls. Re-enable the Inspector toggle to restore it.
+
+## Telemetry files disabled — 2026-12-15
+
+- Telemetry Manager's new Enable File Output toggle defaults off in Editor and builds. All snapshot, puzzle-completion, scene-exit, and quit paths return before file/folder creation or fallback writes while disabled. Existing logs are preserved; in-memory counters remain available.
+
+## Main menu title artwork — 2026-12-15
+
+- Replaced the start menu's generated text title with `Images/title.png`, referenced directly from the scene. Its RawImage preserves the artwork's aspect ratio and transparency; artwork, bounding box, and position are exposed on Start Menu Controller.
+- Configured the title texture for uncompressed UI rendering without power-of-two resizing or mipmaps. Credits text and menu buttons retain their existing content and behavior.
+
+## Application icon — 2026-12-15
+
+- Imported the supplied magnifier artwork as `Images/AppIcon.png`, retaining transparency and disabling texture compression/mipmaps. Assigned it as the default application icon and all eight standalone build icon sizes in Player Settings.
+- `Color Puzzle > Set App Icon` reapplies the assignment if needed. Source artwork is 110 × 110 pixels; a higher-resolution replacement at the same asset path will retain the build assignments.
+
+## Targeted decoration color overlap fix — 2026-12-15
+
+- Added explicit Dual View Material bindings to UnderwaterCoral1, UnderwaterShell1, and UnderwaterShell2. Each now renders its existing mesh with the grey or color material appropriate to the camera, rather than overlapping an enlarged colored mesh with a grey original.
+- Kept the legacy ColorProxy child inactive as a material reference. Preserved authored colors, mesh transforms, colliders, and scene-instance placement; other decoration prefabs are unchanged. Checked prefab component references and confirmed no campaign scene overrides reactivate these proxies.
+
+## Consistent puzzle 1 slot rims — 2026-12-15
+
+- Replaced the Pearl material overrides on keyhole variants 02–04 with the existing cel Keyhole Rim material. The base prefab now uses the material's authored tint until puzzle completion, matching the other keyhole rims. Preserved pearl materials, success tinting, and all transforms.
+- Updated the prefab builder to use the shared cel rim pair instead of assigning pearl materials to rims.
+
 ## Imported fish model — 2026-12-15
 
 - Replaced the primitive body/tail/fin assembly in `Underwater Fish.prefab` with the mesh referenced directly from `Models/Ocean/Fish.fbx`. Preserved the Body renderer and dual-view component so the Blue/Yellow/Red/Green variants retain their existing toon materials; removed obsolete fin overrides.

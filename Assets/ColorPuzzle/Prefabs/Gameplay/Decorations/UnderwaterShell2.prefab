@@ -17,7 +17,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &899926321121750624
 Transform:
   m_ObjectHideFlags: 0
@@ -133,6 +133,7 @@ GameObject:
   - component: {fileID: 2528735286406587100}
   - component: {fileID: 5864414297718449593}
   - component: {fileID: 530466474856002061}
+  - component: {fileID: 83290000000000001}
   - component: {fileID: 8784575184207813447}
   m_Layer: 0
   m_Name: RockLarge
@@ -237,3 +238,22 @@ CapsuleCollider:
   m_Height: 0.045330647
   m_Direction: 1
   m_Center: {x: -3.5348158e-10, y: 0.011165323, z: 0.00782723}
+--- !u!114 &83290000000000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6587333449512170698}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fa90e9b0b6f48aeab877f073df59e62, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ColorPuzzle.Rendering.DualViewMaterial
+  greyscaleMaterials:
+  - {fileID: 2100000, guid: c51a6e3d6f644d42b1e1fa4919400022, type: 2}
+  colorMaterials:
+  - {fileID: 2100000, guid: aaafccff9b10d46d5b038aa4f8b42809, type: 2}
+  legacyColorProxy: {fileID: 2104171928347587762}
+  useColorViewTint: 0
+  colorViewTint: {r: 1, g: 1, b: 1, a: 1}

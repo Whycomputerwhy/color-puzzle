@@ -624,7 +624,7 @@ MonoBehaviour:
   turnViewAtLensEdge: 1
   lensEdgeTurnSensitivity: 0.25
   resetLensToCenterOnOpen: 1
-  enableDeveloperPanel: 1
+  enableDeveloperPanel: 0
   developerPanelToggleKey: 2
   unlockCursorWhilePanelOpen: 1
   showCampaignStageJumpInDeveloperPanel: 1

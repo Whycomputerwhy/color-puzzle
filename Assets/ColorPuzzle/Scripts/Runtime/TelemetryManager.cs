@@ -22,6 +22,8 @@ namespace ColorPuzzle
         [SerializeField] private bool writeIncompleteSessions = true;
 
         [Header("Text Output")]
+        [Tooltip("Enable to create playtest telemetry files. Disabled for normal play in both Editor and builds.")]
+        [SerializeField] private bool enableFileOutput = false;
         [SerializeField] private string outputDirectoryName = "Telemetry";
         [SerializeField] private string outputFileName = "ColorPuzzle-Telemetry.txt";
         [SerializeField] private bool logOutputPath = true;
@@ -259,6 +261,15 @@ namespace ColorPuzzle
         private void WriteSession(string reason, bool endSession)
         {
             if (!sessionActive) return;
+            if (!enableFileOutput)
+            {
+                if (endSession)
+                {
+                    sessionActive = false;
+                    stageOnePearlPuzzleRun = false;
+                }
+                return;
+            }
 
             double now = Time.realtimeSinceStartupAsDouble;
             StringBuilder text = new StringBuilder(768);

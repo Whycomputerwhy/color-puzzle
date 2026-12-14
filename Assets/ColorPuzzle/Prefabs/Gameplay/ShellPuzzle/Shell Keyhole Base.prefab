@@ -431,5 +431,5 @@ MonoBehaviour:
   colorMaterials:
   - {fileID: 2100000, guid: 431b5e26633a45339f7836347d0abb35, type: 2}
   legacyColorProxy: {fileID: 0}
-  useColorViewTint: 1
+  useColorViewTint: 0
   colorViewTint: {r: 1, g: 1, b: 1, a: 1}

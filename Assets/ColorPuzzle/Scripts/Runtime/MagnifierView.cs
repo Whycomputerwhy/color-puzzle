@@ -122,7 +122,7 @@ namespace ColorPuzzle
         [SerializeField] private bool resetLensToCenterOnOpen = true;
 
         [Header("Developer Panel")]
-        [SerializeField] private bool enableDeveloperPanel = true;
+        [SerializeField] private bool enableDeveloperPanel = false;
         [SerializeField] private Key developerPanelToggleKey = Key.Enter;
         [SerializeField] private bool unlockCursorWhilePanelOpen = true;
         [SerializeField] private bool showCampaignStageJumpInDeveloperPanel = true;

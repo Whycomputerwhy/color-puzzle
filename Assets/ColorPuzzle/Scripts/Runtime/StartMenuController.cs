@@ -51,8 +51,12 @@ namespace ColorPuzzle
             splashShownThisSession = true;
         }
 
+        [Header("Title Artwork")]
+        [SerializeField] private Texture2D titleArtwork;
+        [SerializeField] private Vector2 titleArtworkBox = new Vector2(900f, 220f);
+        [SerializeField] private Vector2 titleArtworkPosition = new Vector2(0f, 180f);
+
         [Header("Copy")]
-        [SerializeField, TextArea(2, 2)] private string gameTitle = "COLOR\nTHE GREY";
         [SerializeField] private string playLabel = "PLAY";
         [SerializeField] private string creditsLabel = "CREDITS";
         [SerializeField] private string quitLabel = "QUIT";
@@ -61,7 +65,6 @@ namespace ColorPuzzle
         [Header("Layout")]
         [SerializeField] private Vector2 panelSize = new Vector2(620f, 470f);
         [SerializeField] private Vector2 buttonSize = new Vector2(300f, 64f);
-        [SerializeField] private int titleFontSize = 64;
         [SerializeField] private int bodyFontSize = 25;
 
         [Header("Palette")]
@@ -255,11 +258,22 @@ namespace ColorPuzzle
             panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(0.5f, 0.5f);
             panel.sizeDelta = panelSize;
 
-            Text title = CreateText(panel, "Title", gameTitle, font, titleFontSize, textColor,
-                new Vector2(0f, 160f), new Vector2(panelSize.x - 60f, 175f), TextAnchor.MiddleCenter);
-            Shadow titleShadow = title.gameObject.AddComponent<Shadow>();
-            titleShadow.effectColor = new Color(0f, 0f, 0f, 0.45f);
-            titleShadow.effectDistance = new Vector2(0f, -2f);
+            if (titleArtwork != null)
+            {
+                GameObject titleObject = new GameObject("TitleArtwork", typeof(RectTransform),
+                    typeof(CanvasRenderer), typeof(RawImage));
+                titleObject.transform.SetParent(panel, false);
+                RawImage title = titleObject.GetComponent<RawImage>();
+                title.texture = titleArtwork;
+                title.raycastTarget = false;
+                RectTransform rect = title.rectTransform;
+                rect.anchorMin = rect.anchorMax = rect.pivot = Vector2.one * 0.5f;
+                rect.anchoredPosition = titleArtworkPosition;
+                float scale = Mathf.Min(titleArtworkBox.x / titleArtwork.width,
+                    titleArtworkBox.y / titleArtwork.height);
+                rect.sizeDelta = new Vector2(titleArtwork.width, titleArtwork.height) * scale;
+            }
+            else Debug.LogError("Assign Title Artwork on the Start Menu Controller.", this);
 
             Button playButton = CreateButton(
                 panel, "PlayButton", playLabel, font, new Vector2(0f, 0f), StartGame);
