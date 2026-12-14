@@ -36,6 +36,17 @@ MonoBehaviour:
     Livia Tseng
 
 
-    Assets (vectors and models) to be credited...'
+    ADDITIONAL ASSETS
+
+    Talaei (Sketchfab)
+
+    Universfield (Pixabay)
+
+
+    Generative AI was used '
   rollDuration: 18
   holdDuration: 6
+  titleFontSize: 64
+  closingFadeInSeconds: 0.8
+  menuRollDurationMultiplier: 0.8
+  menuBackdropFadeSeconds: 0.5

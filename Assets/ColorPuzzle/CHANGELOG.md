@@ -1,6 +1,29 @@
 # Color Puzzle Version History
 This log is intended for people and AI agents continuing the same Unity project. Append new entries; do not rewrite past decisions without explaining the migration.
 
+## Imported fish model — 2026-12-15
+
+- Replaced the primitive body/tail/fin assembly in `Underwater Fish.prefab` with the mesh referenced directly from `Models/Ocean/Fish.fbx`. Preserved the Body renderer and dual-view component so the Blue/Yellow/Red/Green variants retain their existing toon materials; removed obsolete fin overrides.
+- Applied the model's export rotation, centered its visual bounds, and normalized its length to 1.1 units before the school's existing random size variation. School counts, ranges, movement settings, puzzle behavior, and authored scene transforms were not changed.
+- `Color Puzzle > Replace Fish Visual With FBX` can reapply the visual conversion after a model re-export and validates all four inherited variants. Unity compiled successfully and verified each variant has the imported mesh and its intended palette material.
+
+## Splash restricted to application startup — 2026-12-15
+
+- The splash opportunity expires after the initial scene loads, even if that scene is gameplay. All subsequent menu loads skip it regardless of which return path is used. Restarting the application (or starting a new Editor play session) permits the startup splash again.
+
+## Skip splash when quitting to menu — 2026-12-15
+
+- The pause menu explicitly skips the logo splash on return, including when gameplay was started directly in the Editor. A fresh application launch still shows the splash.
+
+## Developer shortcut — 2026-12-15
+
+- Opening and closing the developer panel now requires Shift + Enter (either Shift key). Enter alone no longer toggles it. Updated the pause-menu controls and control reference.
+
+## Menu credits backdrop transitions — 2026-12-15
+
+- Menu credits now fade their dark backdrop in and out over 0.5 seconds while rolling. The menu roll takes 80% of the shared duration (14.4 seconds with the current 18-second setting), including the exit fade, so it returns sooner without an added wait.
+- Both menu timing controls are exposed in Credits Presentation Settings. Ending credits retain their existing timing and presentation; scene and prefab edits are untouched.
+
 ## Reliable campaign music startup — 2026-10-22
 
 - Restored reliable playback of the assigned underwater soundtrack by starting it after the gameplay audio state initializes and waiting for the clip to load before playing. The existing first-37-seconds crossfade loop and Inspector volume values are unchanged.

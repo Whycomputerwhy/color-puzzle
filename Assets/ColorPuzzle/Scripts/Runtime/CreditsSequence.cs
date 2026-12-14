@@ -18,7 +18,8 @@ namespace ColorPuzzle
         public static void PlayRollingSequence(
             MonoBehaviour host, string heading, string body, string closingLine,
             float rollDuration, float holdDuration, bool showBackdrop, Action onComplete = null,
-            int titleFontSize = 64, float closingFadeInSeconds = 0.8f)
+            int titleFontSize = 64, float closingFadeInSeconds = 0.8f,
+            float backdropFadeSeconds = 0.5f)
         {
             if (host == null) return;
             if (IsPlaying) return;
@@ -32,7 +33,7 @@ namespace ColorPuzzle
                 Mathf.Max(1f, rollDuration),
                 Mathf.Max(0f, holdDuration),
                 showBackdrop,
-                onComplete, titleFontSize, closingFadeInSeconds));
+                onComplete, titleFontSize, closingFadeInSeconds, backdropFadeSeconds));
         }
 
         private IEnumerator RollCredits(
@@ -42,7 +43,7 @@ namespace ColorPuzzle
             float rollDuration,
             float holdDuration,
             bool showBackdrop,
-            Action onComplete, int titleFontSize, float closingFadeInSeconds)
+            Action onComplete, int titleFontSize, float closingFadeInSeconds, float backdropFadeSeconds)
         {
             Font font = LoadDisplayFont();
             GameObject canvasObject = new GameObject("EndCreditsCanvas", typeof(RectTransform), typeof(Canvas),
@@ -67,6 +68,11 @@ namespace ColorPuzzle
                 container = containerObject.GetComponent<RectTransform>();
             }
             Stretch(container);
+            Image backdrop = showBackdrop ? container.GetComponent<Image>() : null;
+            Color backdropColor = backdrop != null ? backdrop.color : Color.clear;
+            float backdropFadeDuration = Mathf.Clamp(backdropFadeSeconds, 0f, rollDuration * 0.5f);
+            if (backdrop != null && backdropFadeDuration > 0f)
+                backdrop.color = new Color(backdropColor.r, backdropColor.g, backdropColor.b, 0f);
             string formattedBody = FormatCreditBody(body);
             string fullText = $"<size={titleFontSize}>{heading}</size>\n\n{formattedBody}";
             Color creditsColor = Color.white;
@@ -87,6 +93,13 @@ namespace ColorPuzzle
             {
                 elapsed += Time.unscaledDeltaTime;
                 float progress = Mathf.Clamp01(elapsed / rollDuration);
+                if (backdrop != null && backdropFadeDuration > 0f)
+                {
+                    float fade = Mathf.Min(elapsed, rollDuration - elapsed) / backdropFadeDuration;
+                    Color color = backdropColor;
+                    color.a *= Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(fade));
+                    backdrop.color = color;
+                }
                 creditsRect.anchoredPosition = new Vector2(
                     0f,
                     Mathf.Lerp(-offscreenDistance, offscreenDistance, progress));

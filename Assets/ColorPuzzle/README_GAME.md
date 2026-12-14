@@ -26,7 +26,7 @@ The active underwater shell and pillar visuals use normalized Unity mesh assets 
 - **Left click** — contextually pick up, drop, place, or swap the focused/carrying puzzle object
 - **Q** — place the carried object on a matching goal, or drop it in front of the player
 - **R** — reset the current scene
-- **Enter** — open/close the developer panel; opening releases the cursor and closing recaptures it
+- **Shift + Enter** — open/close the developer panel; opening releases the cursor and closing recaptures it
 - **F9** — append a manual snapshot of the current level telemetry to the telemetry text file
 - **Stage 1–4 (developer panel)** — jump to an authored stage checkpoint in the shared ocean room
 - **Color Search / Value Search (developer panel)** — switch between magnifier-based hue discovery and full-screen greyscale value comparison

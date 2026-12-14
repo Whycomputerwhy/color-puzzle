@@ -17,11 +17,17 @@ namespace ColorPuzzle
         [SerializeField, Min(1)] private int titleFontSize = 64;
         [SerializeField, Min(0f)] private float closingFadeInSeconds = 0.8f;
 
+        [Header("Start menu credits")]
+        [SerializeField, Range(0.25f, 1f)] private float menuRollDurationMultiplier = 0.8f;
+        [SerializeField, Min(0f)] private float menuBackdropFadeSeconds = 0.5f;
+
         public string Heading => heading;
         public string CreditsText => creditsText;
         public float RollDuration => rollDuration;
         public float HoldDuration => holdDuration;
         public int TitleFontSize => titleFontSize;
         public float ClosingFadeInSeconds => closingFadeInSeconds;
+        public float MenuRollDuration => rollDuration * menuRollDurationMultiplier;
+        public float MenuBackdropFadeSeconds => menuBackdropFadeSeconds;
     }
 }

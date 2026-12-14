@@ -308,6 +308,7 @@ namespace ColorPuzzle
             }
             if (PauseMenuController.IsPaused || StartMenuController.IsShowing) return;
             if (enableDeveloperPanel && developerPanelToggleKey != Key.None && Keyboard.current != null &&
+                Keyboard.current.shiftKey.isPressed &&
                 Keyboard.current[developerPanelToggleKey].wasPressedThisFrame)
                 SetDeveloperPanelOpen(!developerPanelOpen);
 

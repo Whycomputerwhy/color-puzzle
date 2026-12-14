@@ -32,7 +32,7 @@ namespace ColorPuzzle
         private static bool splashShownThisSession;
         private bool showSplash;
 
-        // Also covers testing the ending by launching the gameplay scene directly.
+        // Covers returning from gameplay, including direct Editor starts without a prior menu visit.
         public static void SkipSplashOnReturn() => splashShownThisSession = true;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -40,6 +40,15 @@ namespace ColorPuzzle
         {
             IsShowing = false;
             splashShownThisSession = false;
+        }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+        private static void FinishStartupSplashOpportunity()
+        {
+            // The launch scene's Awake has already had its chance to show the splash.
+            // Consume it even when launching directly into gameplay, so any later
+            // menu load in this application session always skips the logos.
+            splashShownThisSession = true;
         }
 
         [Header("Copy")]
@@ -271,7 +280,7 @@ namespace ColorPuzzle
                     creditsSettings.Heading,
                     creditsSettings.CreditsText,
                     string.Empty,
-                    creditsSettings.RollDuration,
+                    creditsSettings.MenuRollDuration,
                     creditsSettings.HoldDuration,
                     true,
                     () =>
@@ -280,7 +289,8 @@ namespace ColorPuzzle
                         EventSystem.current.SetSelectedGameObject(playButton.gameObject);
                     },
                     creditsSettings.TitleFontSize,
-                    creditsSettings.ClosingFadeInSeconds);
+                    creditsSettings.ClosingFadeInSeconds,
+                    creditsSettings.MenuBackdropFadeSeconds);
             });
             CreateButton(panel, "QuitButton", quitLabel, font, new Vector2(0f, -160f), QuitGame);
             EventSystem.current.SetSelectedGameObject(playButton.gameObject);
