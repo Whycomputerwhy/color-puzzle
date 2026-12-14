@@ -118,6 +118,7 @@ namespace ColorPuzzle
 
         private void ReturnToMainMenu()
         {
+            StartMenuController.SkipSplashOnReturn();
             OceanCampaignManager.Active?.ResetSavedProgress();
             if (Application.CanStreamedLevelBeLoaded(menuSceneName))
                 SceneManager.LoadScene(menuSceneName);

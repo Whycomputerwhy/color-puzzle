@@ -13,21 +13,34 @@ namespace ColorPuzzle
         [Header("Navigation")]
         [SerializeField] private string firstLevelSceneName = "ColorPuzzleOceanCampaign";
 
-        [Header("Loading and Live Background")]
-        [SerializeField] private Color loadingTopColor = new Color(0.38f, 0.46f, 0.50f);
-        [SerializeField] private Color loadingBottomColor = new Color(0.055f, 0.09f, 0.12f);
+        [Header("Logo Splash")]
+        [SerializeField] private Texture2D uscLogo;
+        [SerializeField] private Texture2D berkleeLogo;
+        [SerializeField, Min(0f)] private float splashFadeInSeconds = 0.8f;
+        [SerializeField, Min(0f)] private float splashHoldSeconds = 1.5f;
+        [SerializeField, Min(0f)] private float splashFadeOutSeconds = 0.8f;
+        [SerializeField, Min(0f)] private float menuRevealSeconds = 0.35f;
+        [SerializeField] private Vector2 splashLogoBox = new Vector2(650f, 220f);
+        [SerializeField, Min(0f)] private float splashLogoCenterOffset = 410f;
+        [Header("Live Background")]
         [SerializeField] private Color menuDimColor = new Color(0f, 0f, 0f, 0.35f);
-        [SerializeField, Min(0f)] private float minimumLoadingSeconds = 0.6f;
         public static bool IsShowing { get; private set; }
         private bool ready;
         private GameObject loadingRoot;
-        private Text loadingText;
-        private RectTransform progressFill;
-        private Texture2D gradientTexture;
-        private Sprite gradientSprite;
+        private CanvasGroup splashLogos;
+        private CanvasGroup splashScreen;
+        private static bool splashShownThisSession;
+        private bool showSplash;
+
+        // Also covers testing the ending by launching the gameplay scene directly.
+        public static void SkipSplashOnReturn() => splashShownThisSession = true;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void ResetMenuState() => IsShowing = false;
+        private static void ResetMenuState()
+        {
+            IsShowing = false;
+            splashShownThisSession = false;
+        }
 
         [Header("Copy")]
         [SerializeField, TextArea(2, 2)] private string gameTitle = "COLOR\nTHE GREY";
@@ -58,6 +71,8 @@ namespace ColorPuzzle
 
         private void Awake()
         {
+            showSplash = !splashShownThisSession;
+            splashShownThisSession = true;
             IsShowing = true;
             Time.timeScale = 1f;
             AudioListener.pause = false;
@@ -73,33 +88,31 @@ namespace ColorPuzzle
             yield return null; // Paint the lightweight loading screen before preparing the ocean.
             if (!Application.CanStreamedLevelBeLoaded(firstLevelSceneName))
             {
-                loadingText.text = "Ocean scene missing from Build Settings";
                 Debug.LogError($"Cannot load {firstLevelSceneName}.", this);
                 yield break;
             }
             float started = Time.realtimeSinceStartup;
             SceneManager.sceneLoaded += OnBackgroundLoaded;
             AsyncOperation load = SceneManager.LoadSceneAsync(firstLevelSceneName, LoadSceneMode.Additive);
-            while (!load.isDone)
-            {
-                float progress = Mathf.Clamp01(load.progress / 0.9f) * 0.95f;
-                progressFill.anchorMax = new Vector2(progress, 1f);
-                loadingText.text = $"Loading... {Mathf.RoundToInt(progress * 100f)}%";
+            if (showSplash)
+                yield return FadeSplash(splashLogos, 0f, 1f, splashFadeInSeconds);
+            // Keep the logos visible if scene loading takes longer than the hold.
+            while (!load.isDone || (showSplash &&
+                   Time.realtimeSinceStartup - started < splashFadeInSeconds + splashHoldSeconds))
                 yield return null;
-            }
             SceneManager.sceneLoaded -= OnBackgroundLoaded;
             // Allow Start methods, checkpoint grounding, and render resources to initialize.
             yield return null;
             yield return null;
-            progressFill.anchorMax = Vector2.one;
-            loadingText.text = "Loading... 100%";
-            while (Time.realtimeSinceStartup - started < minimumLoadingSeconds) yield return null;
+            if (showSplash)
+                yield return FadeSplash(splashLogos, 1f, 0f, splashFadeOutSeconds);
             Time.timeScale = 0f;
             AudioListener.pause = true;
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
             ready = true;
             BuildInterface();
+            yield return FadeSplash(splashScreen, 1f, 0f, menuRevealSeconds);
             Destroy(loadingRoot);
         }
 
@@ -119,37 +132,62 @@ namespace ColorPuzzle
         {
             SceneManager.sceneLoaded -= OnBackgroundLoaded;
             IsShowing = false;
-            if (gradientSprite != null) Destroy(gradientSprite);
-            if (gradientTexture != null) Destroy(gradientTexture);
         }
 
         private void BuildLoadingInterface()
         {
-            loadingRoot = new GameObject("LoadingScreen", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler));
+            loadingRoot = new GameObject("LoadingScreen", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler),
+                typeof(CanvasGroup), typeof(GraphicRaycaster));
             loadingRoot.transform.SetParent(transform, false);
             loadingRoot.GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceOverlay;
             loadingRoot.GetComponent<Canvas>().sortingOrder = 1000;
             CanvasScaler scaler = loadingRoot.GetComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1920f, 1080f);
-            RectTransform background = CreatePanel(loadingRoot.transform, "GreyOceanGradient", Color.white);
+            scaler.matchWidthOrHeight = 0.5f;
+            splashScreen = loadingRoot.GetComponent<CanvasGroup>();
+            RectTransform background = CreatePanel(loadingRoot.transform, "BlackSplashBackground", Color.black);
             Stretch(background);
-            gradientTexture = new Texture2D(1, 128, TextureFormat.RGBA32, false);
-            gradientTexture.wrapMode = TextureWrapMode.Clamp;
-            for (int y = 0; y < 128; y++) gradientTexture.SetPixel(0, y, Color.Lerp(loadingBottomColor, loadingTopColor, y / 127f));
-            gradientTexture.Apply();
-            gradientSprite = Sprite.Create(gradientTexture, new Rect(0, 0, 1, 128), new Vector2(0.5f, 0.5f));
-            background.GetComponent<Image>().sprite = gradientSprite;
-            loadingText = CreateText(background, "LoadingText", "Loading... 0%", LoadDisplayFont(), bodyFontSize,
-                Color.white, new Vector2(0f, 20f), new Vector2(700f, 60f), TextAnchor.MiddleCenter);
-            RectTransform track = CreatePanel(background, "ProgressTrack", new Color(0f, 0f, 0f, 0.3f));
-            track.anchorMin = track.anchorMax = new Vector2(0.5f, 0.5f);
-            track.anchoredPosition = new Vector2(0f, -40f);
-            track.sizeDelta = new Vector2(440f, 12f);
-            progressFill = CreatePanel(track, "ProgressFill", new Color(0.8f, 0.88f, 0.9f));
-            progressFill.anchorMin = Vector2.zero;
-            progressFill.anchorMax = new Vector2(0f, 1f);
-            progressFill.offsetMin = progressFill.offsetMax = Vector2.zero;
+            GameObject logos = new GameObject("SplashLogos", typeof(RectTransform), typeof(CanvasGroup));
+            logos.transform.SetParent(background, false);
+            Stretch(logos.GetComponent<RectTransform>());
+            splashLogos = logos.GetComponent<CanvasGroup>();
+            splashLogos.alpha = 0f;
+            if (showSplash)
+            {
+                CreateSplashLogo(logos.transform, "USC Left", uscLogo, -splashLogoCenterOffset);
+                CreateSplashLogo(logos.transform, "Berklee Right", berkleeLogo, splashLogoCenterOffset);
+            }
+        }
+
+        private void CreateSplashLogo(Transform parent, string name, Texture2D texture, float x)
+        {
+            if (texture == null)
+            {
+                Debug.LogError($"Assign the {name} texture in Start Menu Controller's Logo Splash settings.", this);
+                return;
+            }
+            GameObject logo = new GameObject(name, typeof(RectTransform), typeof(CanvasRenderer), typeof(RawImage));
+            logo.transform.SetParent(parent, false);
+            RectTransform rect = logo.GetComponent<RectTransform>();
+            rect.anchorMin = rect.anchorMax = rect.pivot = Vector2.one * 0.5f;
+            rect.anchoredPosition = new Vector2(x, 0f);
+            float scale = Mathf.Min(splashLogoBox.x / texture.width, splashLogoBox.y / texture.height);
+            rect.sizeDelta = new Vector2(texture.width, texture.height) * scale;
+            RawImage image = logo.GetComponent<RawImage>();
+            image.texture = texture;
+            image.raycastTarget = false;
+        }
+
+        private static IEnumerator FadeSplash(CanvasGroup group, float from, float to, float seconds)
+        {
+            group.alpha = from;
+            for (float elapsed = 0f; elapsed < seconds; elapsed += Time.unscaledDeltaTime)
+            {
+                group.alpha = Mathf.Lerp(from, to, Mathf.SmoothStep(0f, 1f, elapsed / seconds));
+                yield return null;
+            }
+            group.alpha = to;
         }
 
         private void EnsureMenuCamera()

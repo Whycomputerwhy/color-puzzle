@@ -301,6 +301,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ColorPuzzle.StartMenuController
   firstLevelSceneName: ColorPuzzleOceanCampaign
+  uscLogo: {fileID: 2800000, guid: 3e676d8a256fe4d58b49cd9ebfd6b3d8, type: 3}
+  berkleeLogo: {fileID: 2800000, guid: 67d794c6bbb804ac884312230d113ff2, type: 3}
   loadingTopColor: {r: 0.38, g: 0.46, b: 0.5, a: 1}
   loadingBottomColor: {r: 0.055, g: 0.09, b: 0.12, a: 1}
   menuDimColor: {r: 0, g: 0, b: 0, a: 0.35}
