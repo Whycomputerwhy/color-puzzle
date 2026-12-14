@@ -35,6 +35,40 @@ namespace ColorPuzzle
         [SerializeField] private Camera viewCamera;
         [SerializeField] private Text statusText;
 
+        [Header("Ending Crosshair")]
+        [SerializeField] private Graphic crosshair;
+        [SerializeField, Min(0f)] private float endingCrosshairFadeSeconds = 0.65f;
+        private bool endingCrosshairHidden;
+
+        public void FadeCrosshairForEnding()
+        {
+            if (endingCrosshairHidden) return;
+            endingCrosshairHidden = true;
+            if (crosshair == null)
+                foreach (Graphic graphic in GetComponentsInChildren<Graphic>(true))
+                    if (graphic.name == "Crosshair") { crosshair = graphic; break; }
+            if (crosshair != null) StartCoroutine(FadeEndingCrosshair());
+        }
+
+        private IEnumerator FadeEndingCrosshair()
+        {
+            CanvasGroup group = crosshair.GetComponent<CanvasGroup>();
+            if (group == null) group = crosshair.gameObject.AddComponent<CanvasGroup>();
+            float initialAlpha = group.alpha;
+            for (float elapsed = 0f; elapsed < endingCrosshairFadeSeconds; elapsed += Time.deltaTime)
+            {
+                if (group == null) yield break;
+                group.alpha = Mathf.Lerp(initialAlpha, 0f, elapsed / endingCrosshairFadeSeconds);
+                yield return null;
+            }
+            if (group != null)
+            {
+                group.alpha = 0f;
+                group.blocksRaycasts = false;
+                group.interactable = false;
+            }
+        }
+
         [Header("Control HUD Styling")]
         [SerializeField] private bool applyStatusTextOutline = true;
         [SerializeField] private Color statusTextOutlineColor = new Color(1f, 1f, 1f, 0.92f);

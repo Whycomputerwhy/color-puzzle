@@ -4,6 +4,8 @@ Shader "ColorPuzzle/World Font Alpha Cutout"
     {
         _MainTex ("Baked Font Atlas", 2D) = "white" {}
         _Cutoff ("Edge Cutoff", Range(0.001, 0.5)) = 0.04
+        _UseMonochromeInk ("Use Monochrome Ink", Float) = 0
+        _MonochromeInk ("Monochrome Ink", Color) = (0.65, 0.65, 0.65, 1)
     }
 
     SubShader
@@ -29,7 +31,10 @@ Shader "ColorPuzzle/World Font Alpha Cutout"
             // _Cutoff trades anti-aliased softness for a tighter ink silhouette.
             CBUFFER_START(UnityPerMaterial)
                 float _Cutoff;
+                float _UseMonochromeInk;
+                half4 _MonochromeInk;
             CBUFFER_END
+            float _ColorPuzzleMonochromeView;
 
             TEXTURE2D(_MainTex);
             SAMPLER(sampler_MainTex);
@@ -61,7 +66,9 @@ Shader "ColorPuzzle/World Font Alpha Cutout"
             {
                 half alpha = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv).a * input.color.a;
                 clip(alpha - _Cutoff);
-                return half4(input.color.rgb, 1.0h);
+                half3 ink = lerp(input.color.rgb, _MonochromeInk.rgb,
+                    saturate(_UseMonochromeInk * _ColorPuzzleMonochromeView));
+                return half4(ink, 1.0h);
             }
             ENDHLSL
         }

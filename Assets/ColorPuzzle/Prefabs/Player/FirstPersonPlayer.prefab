@@ -492,6 +492,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ColorPuzzle.PlayerInteraction
   viewCamera: {fileID: 4634387354463310727}
   statusText: {fileID: 1249724961138011793}
+  crosshair: {fileID: 2926170350259017}
+  endingCrosshairFadeSeconds: 0.65
   applyStatusTextOutline: 0
   statusTextOutlineColor: {r: 1, g: 1, b: 1, a: 0.92}
   statusTextOutlineDistance: {x: 1.5, y: -1.5}
@@ -681,14 +683,14 @@ MonoBehaviour:
   backdropDistance: 90
   backdropOverscan: 1.2
   greyscaleUpperWater: {r: 0.27714488, g: 0.31122366, b: 0.33962262, a: 1}
-  greyscaleLowerWater: {r: 0.07956566, g: 0.09179906, b: 0.11320752, a: 1}
-  colorUpperWater: {r: 0.2236116, g: 0.42610937, b: 0.7075472, a: 1}
-  colorLowerWater: {r: 0.04774832, g: 0.1984025, b: 0.3490566, a: 1}
+  greyscaleLowerWater: {r: 0.16126736, g: 0.18298328, b: 0.2264151, a: 1}
+  colorUpperWater: {r: 0.18039215, g: 0.32354394, b: 0.74509805, a: 1}
+  colorLowerWater: {r: 0.03702387, g: 0.20032467, b: 0.6037736, a: 1}
   aerialPerspectiveEnabled: 1
   aerialPerspectiveStartDistance: 12
-  aerialPerspectiveEndDistance: 46
+  aerialPerspectiveEndDistance: 56
   greyscaleAerialColor: {r: 0.23584908, g: 0.23584908, b: 0.23584908, a: 1}
-  colorAerialColor: {r: 0.045, g: 0.22, b: 0.32, a: 1}
+  colorAerialColor: {r: 0, g: 0.22690678, b: 0.41509432, a: 1}
   hideBoundaryRenderers: 1
   boundaryRendererNames:
   - SideWallRight

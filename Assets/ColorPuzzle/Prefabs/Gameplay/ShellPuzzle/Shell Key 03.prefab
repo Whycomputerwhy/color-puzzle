@@ -113,8 +113,16 @@ PrefabInstance:
       value: Shell Key 03
       objectReference: {fileID: 0}
     - target: {fileID: 8940668848932253969, guid: e8ed4bc975e554901af77ba35707ec35, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.0045853974
+      objectReference: {fileID: 0}
+    - target: {fileID: 8940668848932253969, guid: e8ed4bc975e554901af77ba35707ec35, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.15499996
+      objectReference: {fileID: 0}
+    - target: {fileID: 8940668848932253969, guid: e8ed4bc975e554901af77ba35707ec35, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.022
+      value: -0.0079999985
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

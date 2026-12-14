@@ -226,6 +226,9 @@ namespace ColorPuzzle
 
         private void ConfigureAerialPerspective(ScriptableRenderContext context, Camera camera)
         {
+            // Baked dial labels keep one material but use quieter ink in the
+            // monochrome camera. Reset for other cameras to avoid leaking state.
+            Shader.SetGlobalFloat("_ColorPuzzleMonochromeView", camera != null && camera == greyscaleCamera ? 1f : 0f);
             if (camera == null || (camera != greyscaleCamera && camera != colorCamera)) return;
 
             float endDistance = Mathf.Max(aerialPerspectiveStartDistance + 0.1f, aerialPerspectiveEndDistance);

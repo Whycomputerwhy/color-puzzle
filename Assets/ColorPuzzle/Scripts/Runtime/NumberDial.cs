@@ -10,6 +10,8 @@ namespace ColorPuzzle
         [SerializeField, Range(1, 10)] private int currentValue = 1;
         [SerializeField] private Transform pointer;
         [SerializeField] private TextMesh valueText;
+        [Header("Monochrome labels")]
+        [SerializeField, Range(0f, 1f)] private float monochromeNumberBrightness = 0.65f;
 
         public int TargetValue => targetValue;
         public int CurrentValue => currentValue;
@@ -59,12 +61,20 @@ namespace ColorPuzzle
 
                 var material = new Material(cutoutShader);
                 material.mainTexture = legacyLabel.font.material.mainTexture;
+                material.SetFloat("_UseMonochromeInk", 1f);
+                material.SetColor("_MonochromeInk", new Color(monochromeNumberBrightness,
+                    monochromeNumberBrightness, monochromeNumberBrightness, 1f));
 
                 // Covers either Awake order: if DualViewRoot scanned this label
                 // before NumberDial did, turn its material-swapping component off
                 // before assigning the baked cutout material.
                 DualViewMaterial dualView = legacyLabel.GetComponent<DualViewMaterial>();
                 if (dualView != null) dualView.enabled = false;
+                // Labels share their baked material across both views, but must
+                // still live on a layer included by both gameplay cameras.
+                // Default-layer labels were culled by the colour-only camera.
+                int sharedLayer = LayerMask.NameToLayer("DualView");
+                if (sharedLayer >= 0) legacyLabel.gameObject.layer = sharedLayer;
                 legacyRenderer.sharedMaterial = material;
                 legacyRenderer.enabled = true;
             }

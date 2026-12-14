@@ -36,6 +36,7 @@ namespace ColorPuzzle
         {
             if (played) return;
             played = true;
+            FindAnyObjectByType<PlayerInteraction>()?.FadeCrosshairForEnding();
             // The fourth musical layer belongs to accepting Puzzle 4, not to the
             // later glass/world-reveal animation.
             GameAudioMaster.Instance?.SetOceanMusicPuzzleCompleted(campaignStageIndex + 1, true);
