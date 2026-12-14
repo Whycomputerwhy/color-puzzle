@@ -80,7 +80,7 @@ namespace ColorPuzzle
 
         public void PauseGame()
         {
-            if (IsPaused) return;
+            if (IsPaused || CreditsSequence.IsPlaying || StartMenuController.IsShowing) return;
             IsPaused = true;
             timeScaleBeforePause = Time.timeScale > 0f ? Time.timeScale : 1f;
 

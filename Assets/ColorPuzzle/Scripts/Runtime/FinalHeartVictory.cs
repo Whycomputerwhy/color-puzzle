@@ -22,7 +22,7 @@ namespace ColorPuzzle
 
         [Header("End credits")]
         [SerializeField] private bool playEndCredits = true;
-        [SerializeField, Min(0f)] private float creditsDelayAfterRestoration = 60f;
+        [SerializeField, Min(0f)] private float creditsDelayAfterRestoration = 15f;
         [SerializeField] private CreditsPresentationSettings creditsSettings;
         [SerializeField] private string creditsClosingLine = "Thank you for playing Color the Grey!";
         [SerializeField] private string menuSceneName = "ColorPuzzleStartMenu";
@@ -99,7 +99,12 @@ namespace ColorPuzzle
         {
             if (magnifier != null)
                 yield return new WaitUntil(() => magnifier.IsWorldRestored);
-            yield return new WaitForSecondsRealtime(creditsDelayAfterRestoration);
+            float remaining = creditsDelayAfterRestoration;
+            while (remaining > 0f || PauseMenuController.IsPaused)
+            {
+                yield return null;
+                if (!PauseMenuController.IsPaused) remaining -= Time.deltaTime;
+            }
             if (creditsSettings == null)
             {
                 Debug.LogError("Assign Credits Presentation Settings on Final Heart Victory.", this);
@@ -113,7 +118,9 @@ namespace ColorPuzzle
                 creditsSettings.RollDuration,
                 creditsSettings.HoldDuration,
                 false,
-                ReturnToMainMenu);
+                ReturnToMainMenu,
+                creditsSettings.TitleFontSize,
+                creditsSettings.ClosingFadeInSeconds);
         }
 
         private void ReturnToMainMenu()

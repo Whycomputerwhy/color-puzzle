@@ -14,10 +14,14 @@ namespace ColorPuzzle
         [Header("Shared rolling presentation")]
         [SerializeField, Min(1f)] private float rollDuration = 22f;
         [SerializeField, Min(0f)] private float holdDuration = 6f;
+        [SerializeField, Min(1)] private int titleFontSize = 64;
+        [SerializeField, Min(0f)] private float closingFadeInSeconds = 0.8f;
 
         public string Heading => heading;
         public string CreditsText => creditsText;
         public float RollDuration => rollDuration;
         public float HoldDuration => holdDuration;
+        public int TitleFontSize => titleFontSize;
+        public float ClosingFadeInSeconds => closingFadeInSeconds;
     }
 }

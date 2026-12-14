@@ -278,7 +278,9 @@ namespace ColorPuzzle
                     {
                         panel.gameObject.SetActive(true);
                         EventSystem.current.SetSelectedGameObject(playButton.gameObject);
-                    });
+                    },
+                    creditsSettings.TitleFontSize,
+                    creditsSettings.ClosingFadeInSeconds);
             });
             CreateButton(panel, "QuitButton", quitLabel, font, new Vector2(0f, -160f), QuitGame);
             EventSystem.current.SetSelectedGameObject(playButton.gameObject);

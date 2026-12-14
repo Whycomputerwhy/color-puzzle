@@ -87,7 +87,7 @@ MonoBehaviour:
   glassFadeDuration: 1.1
   campaignStageIndex: 3
   playEndCredits: 1
-  creditsDelayAfterRestoration: 30
+  creditsDelayAfterRestoration: 15
   creditsSettings: {fileID: 11400000, guid: a6e64f4d15114f0d84fd20c9abf8933a, type: 2}
   creditsClosingLine: Thank you for playing Color the Grey!
   menuSceneName: ColorPuzzleStartMenu

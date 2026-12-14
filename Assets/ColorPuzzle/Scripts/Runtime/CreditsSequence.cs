@@ -17,7 +17,8 @@ namespace ColorPuzzle
 
         public static void PlayRollingSequence(
             MonoBehaviour host, string heading, string body, string closingLine,
-            float rollDuration, float holdDuration, bool showBackdrop, Action onComplete = null)
+            float rollDuration, float holdDuration, bool showBackdrop, Action onComplete = null,
+            int titleFontSize = 64, float closingFadeInSeconds = 0.8f)
         {
             if (host == null) return;
             if (IsPlaying) return;
@@ -31,7 +32,7 @@ namespace ColorPuzzle
                 Mathf.Max(1f, rollDuration),
                 Mathf.Max(0f, holdDuration),
                 showBackdrop,
-                onComplete));
+                onComplete, titleFontSize, closingFadeInSeconds));
         }
 
         private IEnumerator RollCredits(
@@ -41,7 +42,7 @@ namespace ColorPuzzle
             float rollDuration,
             float holdDuration,
             bool showBackdrop,
-            Action onComplete)
+            Action onComplete, int titleFontSize, float closingFadeInSeconds)
         {
             Font font = LoadDisplayFont();
             GameObject canvasObject = new GameObject("EndCreditsCanvas", typeof(RectTransform), typeof(Canvas),
@@ -67,8 +68,8 @@ namespace ColorPuzzle
             }
             Stretch(container);
             string formattedBody = FormatCreditBody(body);
-            string fullText = $"{heading}\n\n{formattedBody}";
-            Color creditsColor = showBackdrop ? Color.white : Color.black;
+            string fullText = $"<size={titleFontSize}>{heading}</size>\n\n{formattedBody}";
+            Color creditsColor = Color.white;
             Text credits = CreateText(
                 container,
                 "RollingCredits",
@@ -102,11 +103,21 @@ namespace ColorPuzzle
                     "ThankYou",
                     closingLine,
                     font,
-                    42,
+                    titleFontSize,
                     creditsColor,
                     Vector2.zero,
-                    new Vector2(1200f, 180f),
+                    new Vector2(1500f, 240f),
                     TextAnchor.MiddleCenter);
+                Color transparent = creditsColor;
+                transparent.a = 0f;
+                thankYou.color = transparent;
+                for (float fadeTime = 0f; fadeTime < closingFadeInSeconds; fadeTime += Time.unscaledDeltaTime)
+                {
+                    thankYou.color = Color.Lerp(transparent, creditsColor,
+                        Mathf.SmoothStep(0f, 1f, fadeTime / closingFadeInSeconds));
+                    yield return null;
+                }
+                thankYou.color = creditsColor;
                 yield return new WaitForSecondsRealtime(holdDuration);
                 Destroy(thankYou.gameObject);
             }
